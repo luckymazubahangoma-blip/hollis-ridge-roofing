@@ -165,6 +165,93 @@ img, svg { max-width: 100%; }
 .reveal { opacity: 1; transform: none; }
 .motion-ready .reveal { opacity: 0; transform: translateY(22px); }
 .motion-ready .reveal.is-visible { opacity: 1; transform: translateY(0); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+
+/* Clear visual boundaries between every home-page section */
+main > section {
+  position: relative;
+  isolation: isolate;
+}
+main > section + section {
+  border-top: 1px solid rgba(23, 22, 20, .16);
+}
+.hero {
+  background: var(--paper);
+  border-top: 1px solid rgba(23, 22, 20, .12);
+}
+.proof-strip {
+  background: #d8cec1;
+  border-block: 1px solid rgba(23, 22, 20, .2);
+}
+.services {
+  background: #f4f0e9;
+  border-bottom: 1px solid rgba(23, 22, 20, .16);
+}
+.process {
+  border-block: 1px solid rgba(233, 225, 213, .2);
+}
+.reasons {
+  background: #e9e1d5;
+  border-bottom: 1px solid rgba(23, 22, 20, .16);
+}
+.service-area {
+  background: #f4f0e9;
+  border-block: 1px solid rgba(23, 22, 20, .16);
+}
+.area-panel {
+  border: 1px solid rgba(23, 22, 20, .14);
+  box-shadow: 0 18px 44px rgba(23, 22, 20, .06);
+}
+.faq {
+  background: #e9e1d5;
+  border-block: 1px solid rgba(23, 22, 20, .16);
+}
+.final-cta {
+  background: #4a332a;
+  border-top: 1px solid rgba(23, 22, 20, .24);
+}
+.site-footer {
+  border-top: 4px solid var(--accent);
+}
+/* A restrained red section marker gives each mobile section its own start */
+@media (max-width: 780px) {
+  main > section {
+    border-top: 1px solid rgba(23, 22, 20, .2);
+  }
+  main > section::before {
+    position: absolute;
+    top: -1px;
+    left: 20px;
+    width: 42px;
+    height: 3px;
+    background: var(--accent);
+    content: "";
+    z-index: 2;
+  }
+  .hero::before {
+    top: -1px;
+  }
+  .proof-strip {
+    padding-block: 30px;
+  }
+  .services,
+  .process,
+  .reasons,
+  .service-area,
+  .faq {
+    padding-block: 76px;
+  }
+  .area-panel {
+    border-left: 3px solid var(--accent);
+    box-shadow: none;
+  }
+  .final-cta {
+    border-top-width: 1px;
+  }
+  .site-footer {
+    border-top-width: 4px;
+  }
+}
+
 @media (max-width: 1050px) {
   .container { width: min(var(--container), calc(100% - 48px)); }
   .primary-nav { gap: 17px; }
