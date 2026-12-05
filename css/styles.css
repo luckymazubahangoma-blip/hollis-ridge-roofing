@@ -431,3 +431,74 @@ main > section + section {
     padding-top: 17px;
   }
 }
+
+
+/* Final hero composition: centered copy + artwork on the same open canvas */
+.hero {
+  padding-top: clamp(62px, 7vw, 92px);
+  padding-bottom: 36px;
+}
+.hero-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(24px, 3vw, 38px);
+}
+.hero-copy {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  text-align: center;
+}
+.hero-copy > .eyebrow { justify-content: center; }
+.hero-title {
+  width: 100%;
+  max-width: 980px;
+  margin-inline: auto;
+  text-align: center;
+}
+.hero-intro {
+  max-width: 660px;
+  margin-inline: auto;
+  text-align: center;
+}
+.hero-actions { justify-content: center; }
+.hero-note {
+  justify-content: center;
+  max-width: 550px;
+  margin: 28px auto 0;
+  text-align: center;
+}
+.hero-art {
+  width: min(100%, 980px);
+  min-height: 0;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.hero-art__topline,
+.hero-art__caption,
+.hero-stamp { display: none !important; }
+.roof-illustration {
+  display: block;
+  width: 100%;
+  max-height: 590px;
+  margin: 0 auto;
+  overflow: visible;
+}
+.hero-bottomline { margin-top: 24px; }
+@media (max-width: 780px) {
+  .hero { padding-top: 48px; }
+  .hero-grid { gap: 24px; }
+  .hero-art { width: 100%; }
+  .roof-illustration { max-height: none; }
+}
+@media (max-width: 480px) {
+  .hero { padding-top: 40px; }
+  .hero-actions { align-items: center; }
+  .hero-note { margin-top: 22px; }
+}
