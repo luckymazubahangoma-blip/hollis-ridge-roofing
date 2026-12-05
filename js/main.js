@@ -1,25 +1,4 @@
 (() => {
-  const modelViewer = document.querySelector("#house-model");
-  if (modelViewer) {
-    fetch("images/modern-house.glb.gz.b64")
-      .then((response) => {
-        if (!response.ok) throw new Error("House model asset could not be loaded");
-        return response.text();
-      })
-      .then(async (encoded) => {
-        const binary = atob(encoded.trim());
-        const compressed = new Uint8Array(binary.length);
-        for (let i = 0; i < binary.length; i += 1) compressed[i] = binary.charCodeAt(i);
-        const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
-        const modelBlob = await new Response(stream).blob();
-        modelViewer.src = URL.createObjectURL(new Blob([modelBlob], { type: "model/gltf-binary" }));
-      })
-      .catch((error) => {
-        console.error(error);
-        modelViewer.innerHTML = '<span class="model-loading">The house model is unavailable right now.</span>';
-      });
-  }
-
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector(".primary-nav");
 
