@@ -84,6 +84,26 @@ Only create files and folders that the project actually needs. The five planned 
 - Do not connect a live contact form to a real recipient or collect real personal information in this concept project.
 - Use properly licensed imagery and provide meaningful alternative text.
 
+## Visual direction and motion requirements
+
+The visual direction is premium, graphic-led and photography-focused, with strong typography, carefully composed layouts, custom 2D graphics and polished transitions.
+
+### Motion requirements
+
+- Use purposeful animations and transitions to improve storytelling, hierarchy and interaction.
+- **Do not use 3D models, Three.js scenes, WebGL objects or decorative 3D assets.** The visual language is strictly 2D.
+- Use GSAP with ScrollTrigger as the primary tool for coordinated timelines and scroll-driven effects.
+- Use native CSS transitions for ordinary interface feedback and lightweight interactions.
+- Evaluate Lenis for smooth scrolling only if it improves the experience without compromising native touch scrolling, keyboard access, anchor navigation or reduced-motion preferences.
+- Use Anime.js only when a specific SVG or 2D path animation justifies an additional dependency.
+- Prefer custom SVG, CSS masks, layered photography, clipping, typography and other 2D techniques for high-impact graphics.
+- Respect `prefers-reduced-motion`; provide simpler or instant alternatives where appropriate.
+- Avoid excessive motion, scroll hijacking, unnecessary dependencies and effects that reduce readability or performance.
+
+### Page-by-page delivery
+
+Build and review one page at a time. Start with the Home page, get its layout and visual direction approved, then implement and verify it before moving to the next page. Do not build all pages in one pass or silently change an approved page while working on another.
+
 ## SEO and GEO
 
 The planned SEO work includes unique page titles and meta descriptions, logical heading structure, descriptive links and image alt text, canonical URLs when the final domain is known, an XML sitemap, an appropriate `robots.txt` file and accurate structured data.
