@@ -43,6 +43,8 @@
     return;
   }
 
+  document.body.classList.add("motion-ready");
+
   const startReveals = () => {
     if (window.gsap && window.ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger);
