@@ -646,3 +646,65 @@ main > section + section {
 @media (prefers-reduced-motion: reduce) {
   .service-photo img { transition: none; }
 }
+
+
+/* Refined rounded interface — keep the hero canvas architectural */
+:root {
+  --card-radius: 24px;
+  --control-radius: 999px;
+}
+.nav-cta,
+.button,
+.final-cta__action .button {
+  border-radius: var(--control-radius) !important;
+}
+.menu-toggle { border-radius: 50% !important; }
+.service-card,
+.area-panel { border-radius: var(--card-radius) !important; }
+.proof-item,
+.service-photo,
+.faq-item { border-radius: 18px; }
+.area-tags span { border-radius: var(--control-radius); }
+.hero-art {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+.hero-art::after { display: none; }
+.roof-illustration {
+  display: block;
+  width: 100%;
+  height: clamp(360px, 48vw, 620px);
+  max-height: 620px;
+  border: 0;
+  border-radius: 0 !important;
+  background: transparent;
+  object-fit: contain;
+  --poster-color: transparent;
+}
+model-viewer.roof-illustration {
+  --progress-bar-color: #c43a31;
+  --progress-mask: transparent;
+}
+.model-loading {
+  display: grid;
+  min-height: 340px;
+  place-items: center;
+  color: var(--ink-soft);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+@media (max-width: 780px) {
+  .service-card,
+  .area-panel { border-radius: 21px !important; }
+  .roof-illustration {
+    height: clamp(300px, 86vw, 470px);
+    aspect-ratio: auto;
+  }
+}
+@media (max-width: 480px) {
+  .roof-illustration { height: 330px; }
+}
