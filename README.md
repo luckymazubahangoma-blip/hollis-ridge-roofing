@@ -39,8 +39,10 @@ Work proceeds phase by phase. The supplied copy is the starting content referenc
 - [x] Initial website copy supplied for all five pages
 - [ ] Research and project assumptions documented
 - [ ] Website copy reviewed and approved
-- [ ] Page sketches and visual direction approved
-- [ ] Responsive website developed
+- [x] Warm brown, stone and charcoal visual direction selected
+- [x] Home page first implementation committed
+- [ ] Home page visual review, responsive and accessibility QA
+- [ ] Remaining pages developed and reviewed one at a time
 - [ ] SEO and GEO foundations implemented
 - [ ] Quality assurance completed
 - [ ] Deployment and live-site checks completed
@@ -86,7 +88,7 @@ Only create files and folders that the project actually needs. The five planned 
 
 ## Visual direction and motion requirements
 
-The visual direction is premium, graphic-led and photography-focused, with strong typography, carefully composed layouts, custom 2D graphics and polished transitions.
+The visual direction is premium, graphic-led and photography-focused, with strong typography, carefully composed layouts, custom 2D graphics and polished transitions. The selected Home page palette uses warm limestone, deep espresso brown, muted taupe and charcoal.
 
 ### Motion requirements
 
@@ -102,7 +104,7 @@ The visual direction is premium, graphic-led and photography-focused, with stron
 
 ### Page-by-page delivery
 
-Build and review one page at a time. Start with the Home page, get its layout and visual direction approved, then implement and verify it before moving to the next page. Do not build all pages in one pass or silently change an approved page while working on another.
+Build and review one page at a time. The Home page first implementation is now committed in index.html with shared styles in css/styles.css and interactions in js/main.js. Review and verify this page before moving to Services. Remaining pages are intentionally not built yet. Do not build all pages in one pass or silently change an approved page while working on another.
 
 ## SEO and GEO
 
