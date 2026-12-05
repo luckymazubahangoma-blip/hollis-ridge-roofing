@@ -1,14 +1,16 @@
 :root {
-  --paper: #eee9e1;
-  --paper-light: #f7f4ef;
-  --paper-deep: #e3dacf;
-  --ink: #28231f;
-  --ink-soft: #5c5148;
-  --brown: #684a36;
-  --brown-dark: #392a21;
-  --brown-mid: #8b6c53;
-  --taupe: #b8a38f;
-  --line: rgba(65, 49, 37, .18);
+  --paper: #e9e1d5;
+  --paper-light: #f4f0e9;
+  --paper-deep: #d8cec1;
+  --ink: #171614;
+  --ink-soft: #514943;
+  --brown: #4a332a;
+  --brown-dark: #211b18;
+  --brown-mid: #765344;
+  --taupe: #a99887;
+  --line: rgba(23, 22, 20, .18);
+  --accent: #c43a31;
+  --accent-dark: #a82e27;
   --font-body: "DM Sans", sans-serif;
   --font-display: "Manrope", sans-serif;
   --container: 1240px;
@@ -21,7 +23,7 @@ body, button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 img, svg { max-width: 100%; }
-::selection { background: #b99b7e; color: #211a15; }
+::selection { background: #c43a31; color: #fff; }
 .container { width: min(var(--container), calc(100% - 64px)); margin-inline: auto; }
 .section-pad { padding: 116px 0; }
 .skip-link { position: absolute; top: -60px; left: 16px; z-index: 1000; padding: 12px 18px; background: var(--brown-dark); color: white; }
@@ -40,8 +42,8 @@ img, svg { max-width: 100%; }
 .nav-link::after { position: absolute; right: 0; bottom: 4px; left: 0; height: 1px; background: var(--brown); content: ""; transform: scaleX(0); transform-origin: right; transition: transform .3s var(--ease); }
 .nav-link:hover, .nav-link--active { color: var(--brown-dark); }
 .nav-link:hover::after, .nav-link--active::after { transform: scaleX(1); transform-origin: left; }
-.nav-cta { display: inline-flex; align-items: center; gap: 18px; padding: 14px 18px; background: var(--brown-dark); color: var(--paper-light); font-size: 11px; font-weight: 700; transition: background .25s, transform .25s; }
-.nav-cta:hover { background: var(--brown); transform: translateY(-2px); }
+.nav-cta { display: inline-flex; align-items: center; gap: 18px; padding: 14px 18px; background: var(--accent); color: var(--paper-light); font-size: 11px; font-weight: 700; transition: background .25s, transform .25s; }
+.nav-cta:hover { background: var(--accent-dark); transform: translateY(-2px); }
 .nav-cta span { font-size: 16px; }
 .menu-toggle { display: none; }
 .hero { padding-top: 82px; padding-bottom: 34px; overflow: hidden; }
@@ -56,8 +58,8 @@ img, svg { max-width: 100%; }
 .button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; gap: 30px; padding: 0 22px; font-size: 11px; font-weight: 700; transition: transform .25s var(--ease), background .25s, color .25s; }
 .button:hover { transform: translateY(-3px); }
 .button span { font-size: 17px; }
-.button--dark { background: var(--brown-dark); color: #f7f2eb; }
-.button--dark:hover { background: var(--brown); }
+.button--dark { background: var(--accent); color: #f7f2eb; }
+.button--dark:hover { background: var(--accent-dark); }
 .text-link { display: inline-flex; align-items: center; gap: 12px; color: var(--brown-dark); font-size: 11px; font-weight: 700; }
 .text-link span { font-size: 16px; transition: transform .25s; }
 .text-link:hover span { transform: translateY(4px); }
@@ -71,7 +73,7 @@ img, svg { max-width: 100%; }
 .hero-art__caption { padding-top: 13px; border-top: 1px solid rgba(85,65,49,.2); }
 .hero-stamp { position: absolute; right: -22px; bottom: 74px; display: grid; width: 94px; height: 94px; align-content: center; justify-items: center; border: 1px solid #e7ded2; border-radius: 50%; background: var(--brown-dark); color: #eee6dc; transform: rotate(9deg); }
 .hero-stamp span { font-size: 8px; line-height: 1.4; letter-spacing: .15em; text-align: center; }
-.hero-stamp b { margin-top: 3px; color: #c5a181; font-family: var(--font-display); font-size: 19px; letter-spacing: -.08em; }
+.hero-stamp b { margin-top: 3px; color: #f0786d; font-family: var(--font-display); font-size: 19px; letter-spacing: -.08em; }
 .hero-bottomline { display: flex; justify-content: space-between; margin-top: 45px; padding-top: 17px; border-top: 1px solid var(--line); color: #85786c; font-size: 8px; font-weight: 700; letter-spacing: .17em; }
 .hero-bottomline b { margin-left: 8px; color: var(--brown); font-size: 14px; }
 .proof-strip { padding: 29px 0; background: var(--paper-deep); border-block: 1px solid rgba(65,49,37,.08); }
