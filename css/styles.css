@@ -983,3 +983,34 @@ model-viewer.roof-illustration {
     transform: none !important;
   }
 }
+
+
+/* FAQ disclosure motion and reliable footer visibility */
+.faq-item {
+  overflow: hidden;
+  will-change: height;
+}
+.faq-item summary {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.faq-item[open] > p {
+  animation: faqAnswerReveal .28s cubic-bezier(.22,.72,.18,1) both;
+}
+@keyframes faqAnswerReveal {
+  from { opacity: 0; transform: translateY(-7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* The footer is the page's final destination: never hide it behind scroll triggers. */
+.site-footer,
+.site-footer .reveal,
+.site-footer .footer-main,
+.site-footer .footer-bottom {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-item[open] > p { animation: none !important; }
+}
