@@ -1612,7 +1612,7 @@ section[id], [id].service-card { scroll-margin-top: 112px; }
 .about-detail{background:#f4f0e9}
 .about-detail__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,8vw,112px);align-items:center}
 .about-detail__visual{min-width:0}
-.about-detail__photo{min-height:490px;border-radius:28px;background:#86796d url("https://images.pexels.com/photos/ roof-installation-placeholder/") center/cover no-repeat;background-image:url("https://images.pexels.com/photos/9431615/pexels-photo-9431615.jpeg?auto=compress&dpr=1&h=1200&w=1500");background-position:center 58%}
+.about-detail__photo{min-height:490px;border-radius:28px;background:#86796d url("https://images.pexels.com/photos/9431615/pexels-photo-9431615.jpeg?auto=compress&dpr=1&h=1200&w=1500") center 58%/cover no-repeat;background-position:center 58%}
 .about-detail__caption{display:flex;justify-content:space-between;gap:12px;padding:14px 4px 0;color:#8b7c70;font-size:8px;font-weight:700;letter-spacing:.13em}
 .about-detail__content .section-title{font-size:clamp(44px,5vw,66px)}
 .about-detail__content p:not(.eyebrow){color:#6f6258;font-size:12px;line-height:1.95}
