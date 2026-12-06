@@ -32,6 +32,54 @@
     });
   }
 
+
+  // FAQ disclosure: animate the panel height so answers open and close smoothly.
+  document.querySelectorAll(".faq-item").forEach((item) => {
+    const summary = item.querySelector("summary");
+    const answer = item.querySelector("p");
+    if (!summary || !answer) return;
+
+    summary.addEventListener("click", (event) => {
+      event.preventDefault();
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const summaryHeight = summary.getBoundingClientRect().height;
+      const currentHeight = item.getBoundingClientRect().height;
+
+      if (item.open) {
+        if (reduceMotion) {
+          item.open = false;
+          item.style.height = "";
+          item.style.overflow = "";
+          return;
+        }
+        const animation = item.animate(
+          [{ height: currentHeight + "px" }, { height: summaryHeight + "px" }],
+          { duration: 260, easing: "cubic-bezier(.22,.72,.18,1)" }
+        );
+        item.style.overflow = "hidden";
+        animation.onfinish = () => {
+          item.open = false;
+          item.style.height = "";
+          item.style.overflow = "";
+        };
+      } else {
+        item.open = true;
+        const expandedHeight = summaryHeight + answer.getBoundingClientRect().height;
+        if (reduceMotion) return;
+        item.style.height = summaryHeight + "px";
+        item.style.overflow = "hidden";
+        const animation = item.animate(
+          [{ height: summaryHeight + "px" }, { height: expandedHeight + "px" }],
+          { duration: 320, easing: "cubic-bezier(.22,.72,.18,1)" }
+        );
+        animation.onfinish = () => {
+          item.style.height = "";
+          item.style.overflow = "";
+        };
+      }
+    });
+  });
+
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 
