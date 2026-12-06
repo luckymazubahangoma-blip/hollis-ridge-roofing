@@ -150,9 +150,4 @@
   revealItems.forEach((item) => observer.observe(item));
 
 
-  if (document.readyState === "complete") {
-    startReveals();
-  } else {
-    window.addEventListener("load", startReveals, { once: true });
-  }
 })();
