@@ -33,7 +33,7 @@
   }
 
 
-  // Lenis provides smooth wheel scrolling; touch scrolling remains native on mobile.
+  // Lenis smooths wheel and touch scrolling while respecting reduced-motion preferences.
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let lenis = null;
 
@@ -41,7 +41,8 @@
     lenis = new Lenis({
       lerp: 0.085,
       smoothWheel: true,
-      syncTouch: false,
+      syncTouch: true,
+      touchInertiaExponent: 1.7,
       wheelMultiplier: 0.9,
       anchors: true
     });
