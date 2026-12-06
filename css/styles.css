@@ -1737,3 +1737,69 @@ section[id], [id].service-card { scroll-margin-top: 112px; }
 .contact-phone-button:focus-visible{outline:2px solid #c43a31;outline-offset:5px;border-radius:5px}
 .contact-urgent__phone{font-family:var(--font-display);font-size:clamp(19px,2.5vw,27px);letter-spacing:-.04em}
 .contact-urgent__phone span{color:#d7b9a1;font-size:15px}
+
+
+/* Cross-page visual language: restrained liquid-glass surfaces and consistent depth. */
+.site-header {
+  background: rgba(244, 240, 233, .78);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  border-bottom-color: rgba(74, 51, 42, .13);
+}
+.nav-cta { box-shadow: 0 7px 20px rgba(74, 51, 42, .16), inset 0 1px 0 rgba(255,255,255,.2); }
+.services-page .services-intro__copy,
+.services-page .services-guidance__copy,
+.replacement-page .replacement-selection,
+.replacement-page .material-switcher,
+.about-page .about-expect-card,
+.contact-page .contact-form-card {
+  border: 1px solid rgba(255,255,255,.58);
+  background: rgba(255,255,255,.42);
+  box-shadow: 0 18px 48px rgba(48,35,27,.075), inset 0 1px 0 rgba(255,255,255,.68);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+}
+.services-page .services-intro__copy,
+.services-page .services-guidance__copy { border-radius: 24px; padding: clamp(22px,3vw,34px); }
+.services-page .services-guidance__copy {
+  background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.2);
+  box-shadow: 0 18px 48px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.replacement-page .replacement-selection {
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px;
+  border-radius: 999px; background: rgba(255,255,255,.52);
+}
+.replacement-page .material-switcher { border-radius: 28px; padding: clamp(18px,3vw,30px); }
+.about-page .about-expect-card {
+  border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.045);
+  transition: transform .35s var(--ease), background .35s, box-shadow .35s;
+}
+.about-page .about-expect-card:hover {
+  transform: translateY(-4px); background: rgba(255,255,255,.09);
+  box-shadow: 0 14px 34px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.contact-page .contact-form-card {
+  background: rgba(255,255,255,.76); border-color: rgba(255,255,255,.8);
+  box-shadow: 0 24px 70px rgba(50,37,29,.1), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.contact-phone-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 38px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.28);
+  border-radius: 999px; background: rgba(255,255,255,.1); color: inherit;
+  font: inherit; font-weight: 700; text-align: left; text-decoration: none; cursor: pointer;
+  transition: background .22s ease, border-color .22s ease, transform .22s ease;
+}
+.contact-phone-button:hover { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.5); transform: translateY(-2px); }
+.contact-phone-button:focus-visible { outline: 2px solid #c43a31; outline-offset: 4px; }
+.contact-main .contact-phone-button { color: #302923; border-color: rgba(74,51,42,.2); background: rgba(74,51,42,.055); }
+.contact-main .contact-phone-button:hover { background: rgba(74,51,42,.11); }
+.hero-call-link.contact-phone-button { color: #fff; border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.1); }
+.hero-call-link.contact-phone-button:hover { color: #fff; background: rgba(255,255,255,.18); }
+.footer-contact .contact-phone-button { justify-content: flex-start; min-height: 34px; padding: 5px 11px; font-size: 10px; }
+.motion-ready .reveal.is-visible { transition-delay: var(--reveal-delay, 0ms); }
+@media (max-width: 780px) {
+  .site-header { background: rgba(244,240,233,.86); -webkit-backdrop-filter: blur(12px) saturate(135%); backdrop-filter: blur(12px) saturate(135%); }
+  .services-page .services-intro__copy, .services-page .services-guidance__copy,
+  .replacement-page .material-switcher, .contact-page .contact-form-card { border-radius: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { .contact-phone-button, .about-page .about-expect-card { transition: none !important; } }
