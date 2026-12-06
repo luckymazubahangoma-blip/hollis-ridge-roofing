@@ -1145,3 +1145,99 @@ section[id], [id].service-card { scroll-margin-top: 112px; }
   .proof-item:nth-of-type(4) { grid-column: 2; grid-row: 2; }
   .proof-item:nth-of-type(5) { grid-column: 3; grid-row: 2; }
 }
+
+
+/* Final proof-band layout: one centred row on wider screens, compact two-row
+   arrangement on phones. Keep these items stationary to preserve alignment. */
+.proof-strip {
+  display: grid !important;
+  min-height: 142px !important;
+  padding: 22px 0 !important;
+  align-items: center !important;
+}
+.proof-grid {
+  display: grid !important;
+  width: min(var(--container), calc(100% - 64px)) !important;
+  margin: 0 auto !important;
+  grid-template-columns: minmax(145px, .95fr) repeat(4, minmax(0, 1fr)) !important;
+  grid-template-rows: minmax(68px, auto) !important;
+  align-items: center !important;
+  align-content: center !important;
+  gap: 12px !important;
+}
+.proof-label {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  align-self: center !important;
+  margin: 0 !important;
+}
+.proof-item {
+  display: flex !important;
+  min-width: 0 !important;
+  min-height: 68px !important;
+  height: auto !important;
+  align-self: center !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  margin: 0 !important;
+}
+.proof-strip .reveal,
+.motion-ready .proof-strip .reveal,
+.motion-ready .proof-strip .reveal.is-visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  transition: none !important;
+}
+@media (max-width: 780px) {
+  .proof-strip {
+    min-height: 142px !important;
+    padding: 20px 0 !important;
+  }
+  .proof-grid {
+    width: calc(100% - 40px) !important;
+    grid-template-columns: minmax(112px, .9fr) repeat(4, minmax(0, 1fr)) !important;
+    grid-template-rows: minmax(68px, auto) !important;
+    gap: 7px !important;
+  }
+  .proof-label {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    font-size: 8px !important;
+    line-height: 1.45 !important;
+  }
+  .proof-item {
+    min-height: 68px !important;
+    padding: 8px 6px !important;
+    gap: 5px !important;
+  }
+  .proof-item span { font-size: 8px !important; }
+  .proof-item strong { font-size: 8px !important; line-height: 1.3 !important; }
+}
+@media (max-width: 480px) {
+  .proof-strip {
+    min-height: 158px !important;
+    padding: 18px 0 !important;
+  }
+  .proof-grid {
+    grid-template-columns: minmax(82px, .72fr) repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, minmax(58px, auto)) !important;
+    gap: 7px !important;
+  }
+  .proof-label {
+    grid-column: 1 !important;
+    grid-row: 1 / 3 !important;
+    align-self: center !important;
+    font-size: 8px !important;
+  }
+  .proof-item {
+    min-height: 58px !important;
+    padding: 7px 6px !important;
+    gap: 4px !important;
+  }
+  .proof-item:nth-child(2) { grid-column: 2 !important; grid-row: 1 !important; }
+  .proof-item:nth-child(3) { grid-column: 3 !important; grid-row: 1 !important; }
+  .proof-item:nth-child(4) { grid-column: 2 !important; grid-row: 2 !important; }
+  .proof-item:nth-child(5) { grid-column: 3 !important; grid-row: 2 !important; }
+  .proof-item strong { font-size: 8px !important; }
+}
