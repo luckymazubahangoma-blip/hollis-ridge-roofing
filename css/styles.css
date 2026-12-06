@@ -1241,3 +1241,38 @@ section[id], [id].service-card { scroll-margin-top: 112px; }
   .proof-item:nth-child(5) { grid-column: 3 !important; grid-row: 2 !important; }
   .proof-item strong { font-size: 8px !important; }
 }
+
+
+/* Centre the Pittsburgh location panel evenly inside its section. The old
+   top-only spacing left a visibly deeper gap below the panel. */
+.service-area {
+  display: flex !important;
+  align-items: center !important;
+  padding-block: 76px !important;
+}
+.service-area > .container.area-panel {
+  width: min(var(--container), calc(100% - 64px)) !important;
+  max-width: var(--container) !important;
+  margin: 0 auto !important;
+  align-self: center !important;
+  box-shadow: 0 12px 30px rgba(53,39,28,.075), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+.service-area .area-panel::before {
+  inset: 0 !important;
+}
+@media (max-width: 780px) {
+  .service-area {
+    padding-block: 64px !important;
+  }
+  .service-area > .container.area-panel {
+    width: calc(100% - 40px) !important;
+  }
+}
+@media (max-width: 480px) {
+  .service-area {
+    padding-block: 52px !important;
+  }
+  .service-area > .container.area-panel {
+    width: calc(100% - 36px) !important;
+  }
+}
