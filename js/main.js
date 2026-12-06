@@ -33,7 +33,28 @@
   }
 
 
-  // FAQ disclosure: animate the panel height so answers open and close smoothly.
+  // Lenis provides smooth wheel scrolling; touch scrolling remains native on mobile.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let lenis = null;
+
+  if (!reduceMotion && window.Lenis && window.gsap) {
+    lenis = new Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+      syncTouch: false,
+      wheelMultiplier: 0.9,
+      anchors: true
+    });
+
+    lenis.on("scroll", () => {
+      if (window.ScrollTrigger) ScrollTrigger.update();
+    });
+
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  // FAQ disclosure: animate to the real content height without scroll anchoring jumps.
   document.querySelectorAll(".faq-item").forEach((item) => {
     const summary = item.querySelector("summary");
     const answer = item.querySelector("p");
@@ -41,41 +62,65 @@
 
     summary.addEventListener("click", (event) => {
       event.preventDefault();
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isOpen = item.open;
+      const startHeight = item.getBoundingClientRect().height;
       const summaryHeight = summary.getBoundingClientRect().height;
-      const currentHeight = item.getBoundingClientRect().height;
 
-      if (item.open) {
-        if (reduceMotion) {
-          item.open = false;
-          item.style.height = "";
-          item.style.overflow = "";
-          return;
+      if (reduceMotion) {
+        item.open = !isOpen;
+        item.style.height = "";
+        return;
+      }
+
+      if (window.gsap) {
+        gsap.killTweensOf(item);
+        if (isOpen) {
+          gsap.to(item, {
+            height: summaryHeight,
+            duration: 0.34,
+            ease: "power2.inOut",
+            onComplete: () => {
+              item.open = false;
+              gsap.set(item, { clearProps: "height,overflow" });
+            }
+          });
+        } else {
+          item.open = true;
+          item.style.height = startHeight + "px";
+          item.style.overflow = "hidden";
+          const targetHeight = item.scrollHeight;
+          gsap.to(item, {
+            height: targetHeight,
+            duration: 0.46,
+            ease: "power3.out",
+            onComplete: () => gsap.set(item, { clearProps: "height,overflow" })
+          });
         }
-        const animation = item.animate(
-          [{ height: currentHeight + "px" }, { height: summaryHeight + "px" }],
-          { duration: 260, easing: "cubic-bezier(.22,.72,.18,1)" }
-        );
-        item.style.overflow = "hidden";
-        animation.onfinish = () => {
-          item.open = false;
-          item.style.height = "";
-          item.style.overflow = "";
-        };
       } else {
-        item.open = true;
-        const expandedHeight = summaryHeight + answer.getBoundingClientRect().height;
-        if (reduceMotion) return;
-        item.style.height = summaryHeight + "px";
-        item.style.overflow = "hidden";
-        const animation = item.animate(
-          [{ height: summaryHeight + "px" }, { height: expandedHeight + "px" }],
-          { duration: 320, easing: "cubic-bezier(.22,.72,.18,1)" }
-        );
-        animation.onfinish = () => {
-          item.style.height = "";
-          item.style.overflow = "";
-        };
+        if (isOpen) {
+          const animation = item.animate(
+            [{ height: startHeight + "px" }, { height: summaryHeight + "px" }],
+            { duration: 340, easing: "cubic-bezier(.22,.72,.18,1)" }
+          );
+          item.style.overflow = "hidden";
+          animation.onfinish = () => {
+            item.open = false;
+            item.style.height = "";
+            item.style.overflow = "";
+          };
+        } else {
+          item.open = true;
+          item.style.height = startHeight + "px";
+          item.style.overflow = "hidden";
+          const animation = item.animate(
+            [{ height: startHeight + "px" }, { height: item.scrollHeight + "px" }],
+            { duration: 460, easing: "cubic-bezier(.22,.72,.18,1)" }
+          );
+          animation.onfinish = () => {
+            item.style.height = "";
+            item.style.overflow = "";
+          };
+        }
       }
     });
   });
@@ -83,7 +128,6 @@
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const revealItems = document.querySelectorAll(".reveal");
 
   if (reduceMotion) {
