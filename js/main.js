@@ -33,7 +33,9 @@
   }
 
 
-  // Lenis smooths wheel and touch scrolling while respecting reduced-motion preferences.
+  // Lenis smooths mouse-wheel scrolling on desktop and respects reduced-motion preferences.
+  // Touch devices keep their native scrolling (syncTouch off), which is smoother on phones
+  // than a JavaScript copy of it.
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let lenis = null;
 
@@ -41,8 +43,7 @@
     lenis = new Lenis({
       lerp: 0.085,
       smoothWheel: true,
-      syncTouch: true,
-      touchInertiaExponent: 1.7,
+      syncTouch: false,
       wheelMultiplier: 0.9,
       anchors: true
     });
