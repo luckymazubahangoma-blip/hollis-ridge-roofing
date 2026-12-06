@@ -1030,3 +1030,50 @@ section[id], [id].service-card { scroll-margin-top: 112px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
 }
+
+
+/* Proof band alignment: compact, balanced rows directly under the hero. */
+.proof-strip {
+  padding-block: 24px !important;
+}
+.proof-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+}
+.proof-label {
+  grid-column: 1 / -1;
+  align-self: end;
+  margin: 0 0 2px;
+}
+.proof-item {
+  min-width: 0;
+  min-height: 72px;
+  align-items: center !important;
+  gap: 9px !important;
+  padding: 12px 13px !important;
+}
+.proof-item strong {
+  font-size: 10px !important;
+  line-height: 1.35 !important;
+}
+@media (max-width: 780px) {
+  .proof-strip { padding-block: 21px !important; }
+  .proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .proof-label {
+    grid-column: 1 / -1;
+    margin-bottom: 3px;
+  }
+  .proof-item {
+    min-height: 66px;
+    padding: 11px 12px !important;
+  }
+}
+@media (max-width: 380px) {
+  .proof-item { gap: 7px !important; padding-inline: 9px !important; }
+  .proof-item strong { font-size: 9px !important; }
+}
