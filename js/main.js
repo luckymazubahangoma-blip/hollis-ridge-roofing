@@ -33,18 +33,18 @@
   }
 
 
-  // Lenis smooths mouse-wheel scrolling on desktop and respects reduced-motion preferences.
-  // Touch devices keep their native scrolling (syncTouch off), which is smoother on phones
-  // than a JavaScript copy of it.
+  // Lenis smooths desktop wheel scrolling. Mobile keeps native compositor scrolling,
+  // which avoids adding a JavaScript animation loop to touch gestures.
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isTouchLayout = window.matchMedia("(max-width: 780px), (pointer: coarse)").matches;
   let lenis = null;
 
-  if (!reduceMotion && window.Lenis && window.gsap) {
+  if (!reduceMotion && !isTouchLayout && window.Lenis && window.gsap) {
     lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.14,
       smoothWheel: true,
       syncTouch: false,
-      wheelMultiplier: 0.9,
+      wheelMultiplier: 1,
       anchors: true
     });
 
@@ -53,7 +53,6 @@
     });
 
     gsap.ticker.add((time) => lenis.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
   }
 
   // FAQ disclosure: animate to the real content height without scroll anchoring jumps.
@@ -137,41 +136,19 @@
     return;
   }
 
+  // A single IntersectionObserver is lighter than creating a ScrollTrigger for every text item.
   document.body.classList.add("motion-ready");
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
 
-  const startReveals = () => {
-    if (window.gsap && window.ScrollTrigger) {
-      gsap.registerPlugin(ScrollTrigger);
-      gsap.utils.toArray(".reveal").forEach((element) => {
-        gsap.fromTo(element,
-          { autoAlpha: 0, y: 22 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.72,
-            ease: "power2.out",
-            clearProps: "transform",
-            scrollTrigger: {
-              trigger: element,
-              start: "top 88%",
-              once: true
-            }
-          }
-        );
-      });
-    } else {
-      const observer = new IntersectionObserver((entries, currentObserver) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            currentObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+  revealItems.forEach((item) => observer.observe(item));
 
-      revealItems.forEach((item) => observer.observe(item));
-    }
-  };
 
   if (document.readyState === "complete") {
     startReveals();
