@@ -1,20 +1,7 @@
-/* Scroll performance
-   Blurring whatever sits behind a surface forces the browser to repaint that area on every
-   scroll frame, which is costly on phones. The service cards sit on a flat colour, so their
-   blur is invisible anyway. The header keeps its blur on desktop only. */
-.service-card {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-
+/* Balanced blur budget: preserve the home's glass-like header and card treatment on touch screens. */
+.service-card { -webkit-backdrop-filter: blur(12px) saturate(125%); backdrop-filter: blur(12px) saturate(125%); }
+.site-header { -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
 @media (max-width: 780px) {
-  .site-header {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    background: rgba(244, 240, 233, .98);
-  }
-  .primary-nav {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
+  .site-header { background: rgba(244,240,233,.86); -webkit-backdrop-filter: blur(12px) saturate(130%); backdrop-filter: blur(12px) saturate(130%); }
+  .primary-nav { background: rgba(244,240,233,.94); -webkit-backdrop-filter: blur(14px) saturate(135%); backdrop-filter: blur(14px) saturate(135%); }
 }
