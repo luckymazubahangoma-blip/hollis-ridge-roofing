@@ -1731,3 +1731,9 @@ section[id], [id].service-card { scroll-margin-top: 112px; }
 @media(prefers-reduced-motion:reduce){
 .contact-form input,.contact-form select,.contact-form textarea{transition:none}
 }
+
+/* Click-to-call presentation on Contact page */
+.contact-phone-button{display:inline-flex;align-items:center;gap:8px;border:0;padding:0;background:transparent;color:inherit;font:inherit;font-weight:700;text-align:left;cursor:pointer;text-decoration:none}
+.contact-phone-button:focus-visible{outline:2px solid #c43a31;outline-offset:5px;border-radius:5px}
+.contact-urgent__phone{font-family:var(--font-display);font-size:clamp(19px,2.5vw,27px);letter-spacing:-.04em}
+.contact-urgent__phone span{color:#d7b9a1;font-size:15px}
