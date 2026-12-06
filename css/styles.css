@@ -1607,3 +1607,47 @@ section[id], [id].service-card { scroll-margin-top: 112px; }
 @media(max-width:780px){.about-page .about-hero{min-height:650px;padding:80px 0 90px;background-position:58% center}.about-approach__grid{grid-template-columns:1fr;gap:30px}.about-approach__heading>p:not(.eyebrow){max-width:560px}.about-approach__photo{min-height:340px}.about-expect__head{align-items:start;flex-direction:column;gap:20px}.about-expect__head>p{max-width:560px}.about-cta__inner{align-items:start;flex-direction:column}}
 @media(max-width:480px){.about-page .about-hero{min-height:670px;padding-top:62px;background-position:59% center}.about-hero h1{font-size:clamp(52px,12vw,64px)}.about-hero__content>p:not(.eyebrow){font-size:13px}.about-hero__foot{font-size:7px}.about-approach,.about-expect,.about-principle{padding-block:62px}.about-approach__photo{min-height:250px;border-radius:21px}.about-expect__grid{grid-template-columns:1fr}.about-expect-card{min-height:140px;padding:23px 18px}.about-cta{padding-block:66px}.about-cta .section-title{font-size:50px}}
 @media(prefers-reduced-motion:reduce){.about-expect-card{transition:none!important}}
+
+/* Expanded About page editorial, process and values sections. */
+.about-detail{background:#f4f0e9}
+.about-detail__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,8vw,112px);align-items:center}
+.about-detail__visual{min-width:0}
+.about-detail__photo{min-height:490px;border-radius:28px;background:#86796d url("https://images.pexels.com/photos/ roof-installation-placeholder/") center/cover no-repeat;background-image:url("https://images.pexels.com/photos/9431615/pexels-photo-9431615.jpeg?auto=compress&dpr=1&h=1200&w=1500");background-position:center 58%}
+.about-detail__caption{display:flex;justify-content:space-between;gap:12px;padding:14px 4px 0;color:#8b7c70;font-size:8px;font-weight:700;letter-spacing:.13em}
+.about-detail__content .section-title{font-size:clamp(44px,5vw,66px)}
+.about-detail__content p:not(.eyebrow){color:#6f6258;font-size:12px;line-height:1.95}
+.about-detail__content .about-detail__lead{margin-top:24px;color:#302923;font-size:15px;line-height:1.75}
+.about-steps{background:#e9e1d5}
+.about-steps__heading{display:flex;align-items:end;justify-content:space-between;gap:48px;margin-bottom:38px}
+.about-steps__heading .section-title{font-size:clamp(46px,5.5vw,70px)}
+.about-steps__heading>p{max-width:390px;margin:0 0 8px;color:#6f6258;font-size:13px;line-height:1.9}
+.about-steps__list{border-top:1px solid rgba(74,51,42,.22)}
+.about-step{display:grid;grid-template-columns:62px 1fr auto;align-items:start;gap:22px;padding:25px 8px;border-bottom:1px solid rgba(74,51,42,.22)}
+.about-step__number{padding-top:5px;color:#a82e27;font-size:11px;font-weight:700}
+.about-step h3{margin:0 0 7px;color:#302923;font-family:var(--font-display);font-size:clamp(20px,2.3vw,27px);letter-spacing:-.04em}
+.about-step p{max-width:680px;margin:0;color:#6f6258;font-size:12px;line-height:1.85}
+.about-step__tag{padding-top:7px;color:#8b7c70;font-size:8px;font-weight:700;letter-spacing:.14em}
+.about-values{background:#4a332a;color:#f4f0e9}
+.about-values__inner{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(45px,8vw,110px)}
+.about-values__inner>.section-title{font-size:clamp(48px,5.5vw,72px)}
+.about-values__inner>div:first-child .section-title em{color:#d7b9a1}
+.about-values__items{border-top:1px solid rgba(255,255,255,.2)}
+.about-values__items article{padding:23px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.about-values__items article>span{color:#d7b9a1;font-size:8px;font-weight:700;letter-spacing:.15em}
+.about-values__items h3{margin:9px 0;color:#f4f0e9;font-family:var(--font-display);font-size:clamp(21px,2.4vw,28px);letter-spacing:-.04em}
+.about-values__items p{max-width:570px;margin:0;color:#e0d3c8;font-size:12px;line-height:1.9}
+@media(max-width:780px){
+.about-detail__grid,.about-values__inner{grid-template-columns:1fr;gap:34px}
+.about-detail__photo{min-height:380px}
+.about-steps__heading{align-items:start;flex-direction:column;gap:18px}
+.about-steps__heading>p{max-width:560px}
+}
+@media(max-width:480px){
+.about-detail,.about-steps,.about-values{padding-block:62px}
+.about-detail__photo{min-height:280px;border-radius:21px}
+.about-detail__caption{font-size:7px}
+.about-step{grid-template-columns:34px 1fr;gap:12px;padding:22px 2px}
+.about-step__tag{grid-column:2;padding-top:0}
+.about-values__inner>.section-title{font-size:48px}
+}
+@media(prefers-reduced-motion:reduce){.about-step{transition:none!important}}
