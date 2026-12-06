@@ -144,6 +144,30 @@
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 
+  // Give every interior page the same scroll-reveal rhythm as the home page.
+  // The home page already has deliberately placed reveal classes, so leave it untouched.
+  if (!document.querySelector(".hero-grid")) {
+    const revealSelectors = [
+      "main > section > .container > *",
+      "main > section > .container > div > *",
+      "main > section > .container > div > div > *",
+      "main > section article",
+      "main > section .service-detail__photo",
+      "main > section .service-detail__copy",
+      "main > section .contact-hero__copy",
+      "main > section .contact-hero__visual",
+      "main > section .contact-form-card"
+    ];
+    const targets = new Set();
+    revealSelectors.forEach((selector) => document.querySelectorAll(selector).forEach((element) => {
+      if (!element.closest("footer") && !element.matches("script, style, .reveal")) targets.add(element);
+    }));
+    targets.forEach((element, index) => {
+      element.classList.add("reveal");
+      element.style.setProperty("--reveal-delay", `${Math.min(index % 6, 5) * 65}ms`);
+    });
+  }
+
   const revealItems = document.querySelectorAll(".reveal");
 
   if (reduceMotion) {
