@@ -126,6 +126,21 @@
     });
   });
 
+
+  const demoForm = document.querySelector("#contact-demo-form");
+  if (demoForm) {
+    demoForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const feedback = document.querySelector("#contact-form-feedback");
+      if (feedback) {
+        feedback.hidden = false;
+        feedback.textContent = "This is a website concept, so your details have not been sent or stored. On a live site, this form would securely deliver your request to the roofing team.";
+        feedback.focus?.();
+      }
+      demoForm.reset();
+    });
+  }
+
   const year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 
