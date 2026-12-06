@@ -888,3 +888,41 @@ model-viewer.roof-illustration {
     transform: none !important;
   }
 }
+
+
+/* Photo-only service cards: no drawn service or location artwork */
+.service-card .service-photo {
+  display: block;
+  width: 100%;
+  height: 158px;
+  margin: 15px 0 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.76);
+  border-radius: 17px;
+  background: #d7c8b8;
+  box-shadow: 0 9px 22px rgba(47,34,25,.10);
+}
+.service-card .service-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .65s var(--ease);
+}
+.service-card:hover .service-photo img { transform: scale(1.045); }
+.area-panel {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+.service-icon,
+.area-art { display: none !important; }
+@media (max-width: 780px) {
+  .service-card .service-photo { height: 190px; }
+}
+@media (max-width: 480px) {
+  .service-card .service-photo { height: 205px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-card .service-photo img { transition: none; }
+}
